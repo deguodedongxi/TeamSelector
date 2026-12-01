@@ -1,0 +1,6 @@
+node_modules
+dist
+.claude/settings.local.json
+.DS_Store
+# Excel/Office lock files while a document is open
+~$*

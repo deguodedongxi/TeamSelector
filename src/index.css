@@ -1,0 +1,49 @@
+@import "./theme.css";
+
+/* Theme-aware surface colours on top of the design tokens. */
+@theme inline {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-ink: var(--app-ink);
+  --color-ink-soft: var(--app-ink-soft);
+  --color-line: var(--app-line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --accent: #0b6cd4;
+  --app-bg: #fbf5ef;
+  --app-surface: #ffffff;
+  --app-ink: hsl(0, 0%, 9.8%);
+  --app-ink-soft: hsl(0, 0%, 40%);
+  --app-line: #eadfd5;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--app-surface));
+  color-scheme: light;
+}
+
+:root[data-stage="dark"] {
+  --app-bg: #1b1317;
+  --app-surface: #2a1e25;
+  --app-ink: #fbf5ef;
+  --app-ink-soft: #c9b8be;
+  --app-line: #45333c;
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, var(--app-surface));
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+}
