@@ -4,7 +4,7 @@ import { describeLink, embedUrl, parseVideoLink } from "../lib/videoLink";
 import { clearVideo, saveVideo, useVideoFile } from "../lib/videoStore";
 import { cn } from "../lib/cn";
 import { teamColor } from "../lib/palette";
-import { useLottery, type Mode } from "../store/lottery";
+import { DEFAULT_TITLE, useLottery, type Mode } from "../store/lottery";
 import { Button } from "../components/Button";
 import { TeamAvatar } from "../components/TeamAvatar";
 
@@ -350,11 +350,25 @@ export function SetupScreen() {
           </p>
         </Panel>
 
-        <Panel title="Branding">
+        <Panel title="Veranstaltung und Branding">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-sm text-ink-soft">
-              Veranstaltung
-              <input className={cn(field, "mt-1 text-base")} value={s.eventTitle} onChange={(e) => s.update({ eventTitle: e.target.value })} />
+              Name der Veranstaltung
+              <input
+                className={cn(field, "mt-1 text-base")}
+                value={s.eventTitle}
+                placeholder="z. B. Hackathon 2027"
+                onChange={(e) => s.update({ eventTitle: e.target.value })}
+              />
+            </label>
+            <label className="text-sm text-ink-soft">
+              Titel (große Überschrift in der Lobby)
+              <input
+                className={cn(field, "mt-1 text-base")}
+                value={s.showTitle}
+                placeholder={DEFAULT_TITLE}
+                onChange={(e) => s.update({ showTitle: e.target.value })}
+              />
             </label>
             <label className="text-sm text-ink-soft">
               Startzeit für den Countdown in der Lobby (optional)

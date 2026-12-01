@@ -295,7 +295,7 @@ export function RankingStage() {
       {/* Podium for the top three */}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div className="text-center">
-          <p className="text-[clamp(1rem,2.4vh,1.5rem)] text-ink-soft">{eventTitle || "Hackathon"}</p>
+          {eventTitle && <p className="text-[clamp(1rem,2.4vh,1.5rem)] text-ink-soft">{eventTitle}</p>}
           <h1 className="text-[clamp(2rem,6vh,4.5rem)] leading-tight font-extrabold">Das Ergebnis</h1>
           {shown === 0 && <p className="mt-[1vh] text-[clamp(1rem,2.8vh,1.75rem)] text-ink-soft">Wir decken die Plätze von hinten auf.</p>}
         </div>

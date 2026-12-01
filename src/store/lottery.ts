@@ -4,6 +4,7 @@ import { shuffle } from "../lib/shuffle";
 import { DEFAULT_ACCENT } from "../lib/palette";
 import { emptyScore, rankAll, type JurySheet } from "../lib/scoring";
 
+export const DEFAULT_TITLE = "Pitch-Lotterie";
 export const STORAGE_KEY = "pitch-lotterie-v1";
 
 export type Mode = "all" | "step";
@@ -51,7 +52,10 @@ interface Settings {
   /** Optional "HH:MM" shown as a countdown in the lobby. */
   startTime: string;
   video: VideoSetting;
+  /** Name of the event, the small line above the title. */
   eventTitle: string;
+  /** Big title in the lobby, the header and the browser tab. */
+  showTitle: string;
   /** Highest score one jury member can give per criterion. */
   maxPoints: number;
   /** Number of jury members. The Excel holds their summed points per criterion. */
@@ -167,6 +171,7 @@ export const useLottery = create<LotteryState>()(
       startTime: "",
       video: NO_VIDEO,
       eventTitle: "Hackathon",
+      showTitle: DEFAULT_TITLE,
       maxPoints: 5,
       juryCount: 6,
       jury: [],

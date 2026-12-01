@@ -4,7 +4,7 @@ import { cn } from "../lib/cn";
 import { stageFacts } from "../lib/sync";
 import { useNow } from "../lib/ticker";
 import { useTimerView } from "../lib/useTimer";
-import { useLottery } from "../store/lottery";
+import { DEFAULT_TITLE, useLottery } from "../store/lottery";
 
 /**
  * Compact timer for the floating window. Fills whatever window it is in, so
@@ -15,12 +15,13 @@ export function FloatingTimerBody() {
   const now = useNow();
   const onStage = useLottery((s) => s.onStage);
   const eventTitle = useLottery((s) => s.eventTitle);
+  const showTitle = useLottery((s) => s.showTitle);
   const team = useLottery((s) => s.teams.find((t) => t.id === s.order[s.current])?.name ?? "");
 
   if (!onStage || !v.active) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-1 bg-surface p-3 text-center text-ink">
-        <p className="text-[6vw] text-ink-soft">{eventTitle || "Pitch-Lotterie"}</p>
+        <p className="text-[6vw] text-ink-soft">{eventTitle || showTitle || DEFAULT_TITLE}</p>
         <p className="text-[18vw] leading-none font-extrabold tabular-nums">
           {new Date(now).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}
         </p>

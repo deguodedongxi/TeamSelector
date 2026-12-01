@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { toggleFullscreen, useFullscreen, useRoute } from "../lib/keys";
-import { useLottery } from "../store/lottery";
+import { DEFAULT_TITLE, useLottery } from "../store/lottery";
 import { Button } from "./Button";
 
 /** The uploaded logos, side by side with a "×" between them. Renders nothing without a logo. */
@@ -21,13 +21,14 @@ export function Logos({ className, crossClassName }: { className: string; crossC
 /** Logos and event title. Shared by control header and stage. */
 export function Brand() {
   const eventTitle = useLottery((s) => s.eventTitle);
+  const showTitle = useLottery((s) => s.showTitle);
   const hasLogo = useLottery((s) => s.logos.some(Boolean));
   return (
     <>
       <Logos className="h-11 max-w-40 object-contain" crossClassName="text-xl text-ink-soft" />
       <div className={hasLogo ? "ml-2 border-l border-line pl-4" : undefined}>
-        <p className="text-sm text-ink-soft">{eventTitle || "Hackathon"}</p>
-        <p className="text-lg leading-tight font-extrabold">Pitch-Lotterie</p>
+        {eventTitle && <p className="text-sm text-ink-soft">{eventTitle}</p>}
+        <p className="text-lg leading-tight font-extrabold">{showTitle || DEFAULT_TITLE}</p>
       </div>
     </>
   );

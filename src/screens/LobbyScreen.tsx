@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { Logos } from "../components/Header";
 import { useFullscreen } from "../lib/keys";
 import { useNow } from "../lib/ticker";
-import { useLottery } from "../store/lottery";
+import { DEFAULT_TITLE, useLottery } from "../store/lottery";
 
 /** Milliseconds until today's "HH:MM"; null when unset or already passed. */
 function untilStart(startTime: string, now: number): number | null {
@@ -25,6 +25,7 @@ function countdown(ms: number): string {
 /** The landing page the audience sees while everyone is still arriving. */
 export function LobbyScreen() {
   const eventTitle = useLottery((s) => s.eventTitle);
+  const showTitle = useLottery((s) => s.showTitle);
   const hasLogo = useLottery((s) => s.logos.some(Boolean));
   const startTime = useLottery((s) => s.startTime);
   const teams = useLottery((s) => s.teams.filter((t) => t.name.trim()).length);
@@ -40,8 +41,8 @@ export function LobbyScreen() {
         </div>
       )}
 
-      <p className="text-[clamp(1.5rem,3vw,2.5rem)] text-ink-soft">{eventTitle || "Hackathon"}</p>
-      <h1 className="text-[clamp(4rem,11vw,10rem)] leading-none font-extrabold text-balance">Pitch-Lotterie</h1>
+      {eventTitle && <p className="text-[clamp(1.5rem,3vw,2.5rem)] text-ink-soft">{eventTitle}</p>}
+      <h1 className="text-[clamp(4rem,11vw,10rem)] leading-none font-extrabold text-balance">{showTitle || DEFAULT_TITLE}</h1>
 
       <div className="mt-10 flex items-center gap-4 rounded-full bg-accent-soft px-8 py-4">
         <span className="flex gap-2" aria-hidden>

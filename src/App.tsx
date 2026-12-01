@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLottery } from "./store/lottery";
+import { DEFAULT_TITLE, useLottery } from "./store/lottery";
 import { setSoundEnabled } from "./lib/sound";
 import { useRoute, useShowKeys } from "./lib/keys";
 import { useStorageSync } from "./lib/sync";
@@ -41,7 +41,14 @@ export function App() {
   const dark = useLottery((s) => s.dark);
   const sound = useLottery((s) => s.sound);
 
+  const showTitle = useLottery((s) => s.showTitle);
+
   useStorageSync();
+
+  // The stage window sets its own title (it shows the running timer there).
+  useEffect(() => {
+    if (route !== "stage") document.title = showTitle || DEFAULT_TITLE;
+  }, [showTitle, route]);
 
   useEffect(() => {
     const root = document.documentElement;

@@ -7,7 +7,7 @@ import { stageFacts, useStageBeacon } from "../lib/sync";
 import { useTimerEffects } from "../lib/useTimer";
 import { parseVideoLink } from "../lib/videoLink";
 import { useVideoFile } from "../lib/videoStore";
-import { useLottery } from "../store/lottery";
+import { DEFAULT_TITLE, useLottery } from "../store/lottery";
 import { LobbyScreen } from "./LobbyScreen";
 import { RankingStage } from "./RankingStage";
 import { ShowScreen } from "./ShowScreen";
@@ -19,6 +19,7 @@ import { VideoScreen } from "./VideoScreen";
  */
 export function StageView() {
   const phase = useLottery((s) => s.phase);
+  const showTitle = useLottery((s) => s.showTitle);
   const videoOpen = useLottery((s) => s.videoOpen);
   const video = useLottery((s) => s.video);
   const file = useVideoFile(video.kind === "file" ? video.rev : null);
@@ -45,7 +46,7 @@ export function StageView() {
 
   useShowKeys({ flow: true, onFloating: floating.toggle });
   useStageBeacon();
-  useTimerEffects("Pitch-Lotterie · Bühne");
+  useTimerEffects(`${showTitle || DEFAULT_TITLE} · Bühne`);
 
   useEffect(() => {
     stageFacts.videoReady =
